@@ -23,6 +23,11 @@ public class ReservationService {
             return INVALID_ROOM_MESSAGE;
         }
 
+        if (reservation.customerName().codePoints()
+                .filter(Character::isLetter).count() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         repository.save(reservation);
         return SUCCESS_MESSAGE;
     }
