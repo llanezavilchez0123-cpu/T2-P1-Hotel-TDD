@@ -27,6 +27,16 @@ public class ReservationService {
 
     public String register(Reservation reservation) {
 
+        if (reservation == null
+                || reservation.roomNumber() == null
+                || reservation.roomNumber().isBlank()
+                || reservation.customerName() == null
+                || reservation.customerName().isBlank()
+                || reservation.reservationDate() == null) {
+
+            return "Debe ingresar los datos requeridos";
+        }
+
         if (!isValidRoomNumber(reservation.roomNumber())) {
             return INVALID_ROOM_MESSAGE;
         }
