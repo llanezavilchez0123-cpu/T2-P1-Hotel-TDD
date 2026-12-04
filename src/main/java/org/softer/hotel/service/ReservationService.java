@@ -19,6 +19,9 @@ public class ReservationService {
     private static final String INVALID_DATE_MESSAGE =
             "Debe ingresar una fecha valida";
 
+    private static final String REQUIRED_FIELDS_MESSAGE =
+            "Debe ingresar los datos requeridos";
+
     private final ReservationRepository repository;
 
     public ReservationService(ReservationRepository repository) {
@@ -27,14 +30,8 @@ public class ReservationService {
 
     public String register(Reservation reservation) {
 
-        if (reservation == null
-                || reservation.roomNumber() == null
-                || reservation.roomNumber().isBlank()
-                || reservation.customerName() == null
-                || reservation.customerName().isBlank()
-                || reservation.reservationDate() == null) {
-
-            return "Debe ingresar los datos requeridos";
+        if (hasEmptyFields(reservation)) {
+            return REQUIRED_FIELDS_MESSAGE;
         }
 
         if (!isValidRoomNumber(reservation.roomNumber())) {
@@ -51,6 +48,15 @@ public class ReservationService {
 
         repository.save(reservation);
         return SUCCESS_MESSAGE;
+    }
+
+    private boolean hasEmptyFields(Reservation reservation) {
+        return reservation == null
+                || reservation.roomNumber() == null
+                || reservation.roomNumber().isBlank()
+                || reservation.customerName() == null
+                || reservation.customerName().isBlank()
+                || reservation.reservationDate() == null;
     }
 
     private boolean isValidRoomNumber(String roomNumber) {
