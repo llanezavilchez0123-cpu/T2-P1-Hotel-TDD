@@ -11,6 +11,9 @@ public class ReservationService {
     private static final String INVALID_ROOM_MESSAGE =
             "Ingrese una habitación valida";
 
+    private static final String INVALID_NAME_MESSAGE =
+            "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+
     private final ReservationRepository repository;
 
     public ReservationService(ReservationRepository repository) {
@@ -23,9 +26,8 @@ public class ReservationService {
             return INVALID_ROOM_MESSAGE;
         }
 
-        if (reservation.customerName().codePoints()
-                .filter(Character::isLetter).count() < 4) {
-            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        if (!isValidCustomerName(reservation.customerName())) {
+            return INVALID_NAME_MESSAGE;
         }
 
         repository.save(reservation);
@@ -34,5 +36,10 @@ public class ReservationService {
 
     private boolean isValidRoomNumber(String roomNumber) {
         return roomNumber.matches("[123][0-9]{2}");
+    }
+
+    private boolean isValidCustomerName(String customerName) {
+        return customerName.codePoints()
+                .filter(Character::isLetter).count() >= 4;
     }
 }
