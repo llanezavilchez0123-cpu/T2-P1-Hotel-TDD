@@ -3,6 +3,8 @@ package org.softer.hotel.service;
 import org.softer.hotel.model.Reservation;
 import org.softer.hotel.repository.ReservationRepository;
 
+import java.time.LocalDate;
+
 public class ReservationService {
 
     private static final String SUCCESS_MESSAGE =
@@ -28,6 +30,10 @@ public class ReservationService {
 
         if (!isValidCustomerName(reservation.customerName())) {
             return INVALID_NAME_MESSAGE;
+        }
+
+        if (!reservation.reservationDate().isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
         }
 
         repository.save(reservation);
