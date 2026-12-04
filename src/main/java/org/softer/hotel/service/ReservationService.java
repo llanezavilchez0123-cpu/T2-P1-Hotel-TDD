@@ -16,6 +16,9 @@ public class ReservationService {
     private static final String INVALID_NAME_MESSAGE =
             "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
+    private static final String INVALID_DATE_MESSAGE =
+            "Debe ingresar una fecha valida";
+
     private final ReservationRepository repository;
 
     public ReservationService(ReservationRepository repository) {
@@ -32,8 +35,8 @@ public class ReservationService {
             return INVALID_NAME_MESSAGE;
         }
 
-        if (!reservation.reservationDate().isAfter(LocalDate.now())) {
-            return "Debe ingresar una fecha valida";
+        if (!isValidReservationDate(reservation.reservationDate())) {
+            return INVALID_DATE_MESSAGE;
         }
 
         repository.save(reservation);
@@ -47,5 +50,9 @@ public class ReservationService {
     private boolean isValidCustomerName(String customerName) {
         return customerName.codePoints()
                 .filter(Character::isLetter).count() >= 4;
+    }
+
+    private boolean isValidReservationDate(LocalDate reservationDate) {
+        return reservationDate.isAfter(LocalDate.now());
     }
 }
